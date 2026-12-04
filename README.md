@@ -22,7 +22,7 @@ node cli.mjs diff readiness.json readiness-ready.json
 
 The synthetic pending case intentionally exits 2 (BLOCKED); the second exits 1 (INCOMPLETE). No testnet activity is implied by these fixtures.
 
-For your own inventory, copy the fixture to a private local file, remove the fixture flag, and replace the fields with effective config/host facts. Omit unknowns; never paste keys or passwords. Supply the trusted manifest hash obtained independently and its local file to inspect bytes. Optionally use `--live` to make three bounded, read-only RPC calls to the documented Clarke chain endpoint; credentials are taken only from the official RPC key environment variable and never included in reports. Output files are created exclusively, not overwritten.
+For your own inventory, copy the fixture to a private local file, remove the fixture flag, and replace the fields with effective config/host facts. Omit unknowns; never paste keys or passwords. Supply the trusted manifest hash obtained independently and its local file to inspect bytes. Optionally use `--live` to make three bounded, read-only RPC calls to the documented Clarke chain endpoint; credentials are used only with explicit --use-rpc-key, from the official RPC key environment variable and never included in reports. Output files are created exclusively, not overwritten.
 
 ```bash
 node cli.mjs doctor --input private-inventory.json --manifest configs/node/protocol-manifest.json --live --out readiness-live.json
@@ -52,6 +52,10 @@ The operator reported a separate Windows V0.1.0 run with 18/18 tests passing and
 
 ## V0.5 — handshake diagnostics and prioritized remediation
 
-`--ws-handshake` performs one TLS WebSocket upgrade against the documented fixed endpoint. A Conduit API key supplied via `GENLAYERNODE_ROLLUP_GENLAYERCHAINRPCKEY` is sent only in the documented X-AccessKey header. Without it the observation is explicitly anonymous. No frames, subscription, transactions, redirects, or response bodies. An accepted upgrade is not proof of subscriptions, node runtime or key authorization beyond this handshake. `node cli.mjs plan report.json` produces read-only remediation steps. The browser presents the same plan locally. Public CI probes without credentials.
+`--ws-handshake` performs one TLS WebSocket upgrade against the documented fixed endpoint. With explicit --use-rpc-key, a Conduit API key supplied via `GENLAYERNODE_ROLLUP_GENLAYERCHAINRPCKEY` is sent only in the documented X-AccessKey header. Without it the observation is explicitly anonymous. No frames, subscription, transactions, redirects, or response bodies. An accepted upgrade is not proof of subscriptions, node runtime or key authorization beyond this handshake. `node cli.mjs plan report.json` produces read-only remediation steps. The browser presents the same plan locally. Public CI probes without credentials.
 
 Browser interaction regression uses the built static workspace on localhost and headless Chrome with Node's built-in WebSocket/CDP client. It exercises scenario selection, filtering, remediation, report comparison, tamper rejection and local file import. It does not use a validator credential.
+
+## V1.0 — stable preflight scope
+
+Generate a private guided inventory report in the browser without Node.js or a wallet. Inputs are declarations, not automatic host measurements; blank fields remain UNKNOWN. Browser and CLI share one evaluator. Download a digest-sealed JSON report and compare it with another. Network probes are anonymous by default; opt into your own API key using `--use-rpc-key` only on a trusted local machine. See [release handoff](docs/RELEASE.md) for scope and limitations.

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,limit=12000){const end=Date.now()+limit;while(Date.now()<end){try{const v=await fn();if(v)return v;}catch{}await delay(100);}throw Error("Timed out");}
 const mime={html:"text/html",mjs:"text/javascript",css:"text/css",json:"application/json"};
-const allowed=new Set(["/","/index.html","/app.mjs","/portable.mjs","/remediation.mjs","/style.css","/samples/pending.json","/samples/ready.json"]);
+const allowed=new Set(["/","/index.html","/app.mjs","/portable.mjs","/remediation.mjs","/evaluator.mjs","/inventory.mjs","/reference.mjs","/style.css","/samples/pending.json","/samples/ready.json"]);
 const requests=[];
 const server=createServer(async(req,res)=>{
  const path=new URL(req.url,"http://localhost").pathname;requests.push({method:req.method,path});
@@ -29,7 +29,8 @@ try{
  function call(method,params={}){return new Promise((resolve,reject)=>{const n=++id,t=setTimeout(()=>{pending.delete(n);reject(Error("CDP timeout"));},10000);pending.set(n,v=>{clearTimeout(t);v.error?reject(Error(v.error.message)):resolve(v.result);});socket.send(JSON.stringify({id:n,method,params}));});}
  async function evalJS(expression){const r=await call("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error("Browser evaluation failed");return r.result.value;}
  const verdict=()=>evalJS('document.getElementById("verdict")?.textContent');
- await call("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/"});
+ const production=process.argv.includes("--production");
+ await call("Page.navigate",{url:production?"https://clarkeguard.vercel.app/":"http://127.0.0.1:"+server.address().port+"/"});
  await until(async()=>await verdict()==="BLOCKED");
  assert.match(await evalJS('document.getElementById("actions-list").textContent'),/self_stake/);
  assert.ok(await evalJS('document.querySelectorAll("#rows tr").length>0'));
@@ -47,7 +48,15 @@ try{
  assert.equal(await verdict(),"—");
  await setFile("file",good);
  await until(async()=>await verdict()==="BLOCKED");
- assert.equal(requests.some(x=>x.method!=="GET"),false);
- console.log("BROWSER E2E PASS: scenarios, status filter, remediation, comparison, tamper rejection, local file import; no report POST observed.");
+ await evalJS('document.querySelector("[name=ramGB]").value="8";document.querySelector("[name=observedGEN]").value="1";document.querySelector("[name=minimumGEN]").value="42000";document.getElementById("run-inventory").click()');
+ await until(async()=>String(await evalJS('document.getElementById("mode").textContent')).includes("BROWSER_OPERATOR_DECLARATION"));
+ assert.equal(await verdict(),"BLOCKED");assert.equal(await evalJS('document.getElementById("export").disabled'),false);
+ assert.match(await evalJS('document.getElementById("actions-list").textContent'),/self_stake/);
+ await evalJS('(()=>{const create=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{window.__testExport=b.text();return create(b)};const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(!this.download)click.call(this)};document.getElementById("export").click()})()');
+ const exported=JSON.parse(await evalJS("window.__testExport"));
+ assert.equal(exported.payload.mode,"BROWSER_OPERATOR_DECLARATION");
+ assert.match(exported.sha256,/^[a-f0-9]{64}$/);
+ if(!production)assert.equal(requests.some(x=>x.method!=="GET"),false);
+ console.log("BROWSER E2E PASS: scenarios, status filter, remediation, comparison, tamper rejection, local file import, guided inventory; local server observed no report POST.");
 }catch(e){console.error(e);process.exitCode=1;}
 finally{socket?.close();chrome?.kill();await new Promise(r=>server.close(r));await delay(300);await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100}).catch(()=>{});}

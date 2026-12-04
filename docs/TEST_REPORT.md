@@ -17,3 +17,5 @@ V0.4 final run 47274165122: 52 passed, 0 failed on each OS; Vercel production bu
 V0.5 adds 11 tests for TLS upgrade response validation, denied/redirect/error/timeout behavior, credential redaction, anonymous/keyed separation, runtime guard and remediation ordering. Inspect the exact CI run for executed results.
 
 V0.5 public WebSocket denied anonymous access as documented; authenticated access remains untested. Browser interaction regression is separate from the Node test suite and must be checked independently.
+
+V1.0 adds nine regression cases for shared evaluation, browser/Node seal parity, unknown defaults, typed inputs, secret omission, malformed manifest pin and credential opt-in. Browser regression includes guided inventory and JSON export. Production E2E separately labeled.
