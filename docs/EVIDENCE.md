@@ -15,3 +15,5 @@ V0.2 immutable source: https://github.com/bearbaba/CLARKEGUARD/tree/32c472d2919d
 ## Public RPC observation (2026-12-04 UTC)
 
 Source commit `2f8f59bffec2e87c0fc05b2c05d87a21174bc032`. [Run 47273279993](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273279993), completed 05:21 UTC. Job log recorded chain PASS, deployment PASS, overall INCOMPLETE, report SHA-256 `33f90ea5a4c669acb33cb0fc0e10f70b941d64150aa18ce4c3c074531e284037`. Public artifact ID 15811288820. This verifies the public endpoint's chain ID and code presence checks only, not validator uptime or authenticated WebSocket.
+
+V0.3.1 fixed Windows fixture line endings: https://github.com/bearbaba/CLARKEGUARD/tree/225a609bcf04152b1ee83d25ea573fcd2ac9dc52 ; final 39/39 on both platforms: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273413856 . V0.4 adds official manifest observation and browser evidence review. Only the exact run's individual statuses establish results.

@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - run: npm run build
       - name: Exercise CLI and integrity verification
         shell: bash
         run: |
@@ -35,3 +36,4 @@ jobs:
           path: |
             readiness*.json
             readiness*.html
+            public/

@@ -2,13 +2,8 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 export const PROFILE=Object.freeze(JSON.parse(readFileSync(new URL("../profile/clarke.json",import.meta.url),"utf8")));
 export const sha256=x=>createHash("sha256").update(x).digest("hex");
-const hashValid=x=>typeof x==="string"&&/^[a-fA-F0-9]{64}$/.test(x);
-const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
-export function canonical(x){
- if(Array.isArray(x)) return "["+x.map(canonical).join(",")+"]";
- if(obj(x)) return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+canonical(x[k])).join(",")+"}";
- return JSON.stringify(x);
-}
+import {canonical,obj,hashValid,reportShape,decisionFor,diffChecks} from "./portable.mjs";
+export {canonical};
 const address=x=>typeof x==="string"&&/^0x[0-9a-fA-F]{40}$/.test(x)&&!/^0x0{40}$/.test(x);
 const quantity=x=>typeof x==="string"&&/^(0|[1-9][0-9]{0,29})(\.[0-9]{1,18})?$/.test(x);
 function wei(x){const [a,b=""]=x.split(".");return BigInt(a)*10n**18n+BigInt(b.padEnd(18,"0"));}
@@ -18,7 +13,7 @@ export function versionAtLeast(v,min){
  for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i];}return true;
 }
 function exactURL(x,expected){return typeof x==="string"&&(x===expected||x===expected.slice(0,-1));}
-export function evaluate(input,{manifestBytes=null,live=null,hostObservation=null,configInspection=null}={}){
+export function evaluate(input,{manifestBytes=null,live=null,hostObservation=null,configInspection=null,officialManifest=null,doctorEvidence=null}={}){
  if(!obj(input))throw Error("Expected an inventory object");
  const c=configInspection?configInspection.config:(obj(input.config)?input.config:{}),host=hostObservation||(obj(input.host)?input.host:{}),s=obj(input.stake)?input.stake:{};
  const checks=configInspection?[...configInspection.findings]:[];
@@ -52,10 +47,17 @@ export function evaluate(input,{manifestBytes=null,live=null,hostObservation=nul
   manifestDigest=sha256(manifestBytes);
   let valid=false;try{valid=obj(JSON.parse(manifestBytes.toString("utf8")));}catch{}
   add("manifest_json",valid?"PASS":"FAIL","Manifest must be JSON object","local_file");
-  add("manifest_pin",!hashValid(c.trustedManifestSha256)?"UNKNOWN":manifestDigest===c.trustedManifestSha256.toLowerCase()?"PASS":"FAIL","Matches independently obtained operator-supplied SHA-256; not official signature or semantic validation","local_file");
+  add("manifest_pin",!hashValid(input.config?.trustedManifestSha256?.toLowerCase?.())?"UNKNOWN":manifestDigest===input.config.trustedManifestSha256.toLowerCase()?"PASS":"FAIL","Matches independently obtained operator-supplied SHA-256; not official signature or semantic validation","local_file");
  }else{
   add("manifest_json","UNKNOWN","Manifest file not provided","local_file");
   add("manifest_pin","UNKNOWN","Manifest bytes not inspected","local_file");
+ }
+ if(officialManifest!==null){
+  add("official_manifest_source",officialManifest.status,"Official HTTPS manifest fetched and identity checked; not signature verification","official_https");
+  add("official_manifest_match",officialManifest.status!=="PASS"||manifestDigest===null?"UNKNOWN":officialManifest.sha256===manifestDigest?"PASS":"FAIL","Local bytes compared against observed official manifest","official_https_and_local_file");
+ }
+ if(doctorEvidence!==null){
+  add("doctor_transcript","WARN","Operator-supplied transcript hash recorded; no automated runtime attestation","operator_supplied_transcript",false);
  }
  add("self_stake",!quantity(s.observedGEN)||!quantity(s.minimumGEN)?"UNKNOWN":wei(s.observedGEN)>=wei(s.minimumGEN)?"PASS":"FAIL","Compares operator-reported stake against operator-reported current epoch minimum; verify using official CLI","operator_input");
  if(quantity(s.minimumGEN)&&wei(s.minimumGEN)!==wei(PROFILE.minStakeGEN))add("stake_policy_drift","WARN","Reported threshold differs from documented reference; verify epoch","operator_input",false);
@@ -63,13 +65,11 @@ export function evaluate(input,{manifestBytes=null,live=null,hostObservation=nul
  add("rpc_deployment",live?.deployment==="PASS"?"PASS":live?.deployment==="FAIL"?"FAIL":"UNKNOWN","Code at documented Clarke AddressManager at reference block and latest; RPC response is not a trust proof","live_rpc");
  add("ws_handshake","UNKNOWN","Not probed by this release; run official node doctor","not_tested");
  add("runtime_duties","UNKNOWN","Node sync, inference, validator priming, eligibility and uptime are not verified","not_tested");
- return {profile:PROFILE.id,manifestDigest,checks,decision:checks.some(x=>x.critical&&x.status==="FAIL")?"BLOCKED":checks.some(x=>x.critical&&x.status!=="PASS")?"INCOMPLETE":"PREFLIGHT_PASS"};
+ return {profile:PROFILE.id,manifestDigest,...(officialManifest?{officialManifest}:{}),...(doctorEvidence?{doctorEvidence}:{}),checks,decision:decisionFor(checks)};
 }
 export function seal(payload){return {payload,sha256:sha256(canonical(payload))};}
-export function verify(report){if(!obj(report)||!obj(report.payload)||!hashValid(report.sha256))return false;const p=report.payload;if(typeof p.profile!=="string"||!Array.isArray(p.checks)||!p.checks.length||p.checks.length>100)return false;const ids=new Set();for(const c of p.checks){if(!obj(c)||typeof c.id!=="string"||! /^[a-z_]+$/.test(c.id)||ids.has(c.id)||!["PASS","FAIL","UNKNOWN","WARN"].includes(c.status)||typeof c.detail!=="string"||typeof c.origin!=="string"||typeof c.critical!=="boolean")return false;ids.add(c.id);}const expected=p.checks.some(c=>c.critical&&c.status==="FAIL")?"BLOCKED":p.checks.some(c=>c.critical&&c.status!=="PASS")?"INCOMPLETE":"PREFLIGHT_PASS";return p.decision===expected&&sha256(canonical(p))===report.sha256;}
+export function verify(report){try{return reportShape(report)&&sha256(canonical(report.payload))===report.sha256;}catch{return false;}}
 export function diff(before,after){
  if(!verify(before)||!verify(after))throw Error("Invalid report digest");
- if(before.payload.profile!==after.payload.profile)throw Error("Different profiles; manual comparison required");
- const b=new Map(before.payload.checks.map(x=>[x.id,x.status])),a=new Map(after.payload.checks.map(x=>[x.id,x.status]));
- return [...new Set([...b.keys(),...a.keys()])].sort().filter(k=>b.get(k)!==a.get(k)).map(id=>({id,before:b.get(id)??null,after:a.get(id)??null}));
+ return diffChecks(before,after).map(({id,before,after})=>({id,before,after}));
 }

@@ -1,4 +1,3 @@
-import {PROFILE} from "./core.mjs";
 // Deliberately restricted mapping/scalar dialect. Reject constructs that could
 // change meaning in a full YAML parser; never silently interpret them.
 const fields={
@@ -66,7 +65,9 @@ export function inspectConfig(source,env={}){
  // Only presence is observed; actual secret values never included.
  const secretEnv="GENLAYERNODE_ROLLUP_GENLAYERCHAINRPCKEY";
  const inline=own(map,"rollup.genlayerchainrpckey")&&map["rollup.genlayerchainrpckey"].trim()!=="";
- const file=typeof map["rollup.genlayerchainrpckeyfile"]==="string"&&map["rollup.genlayerchainrpckeyfile"].trim()!=="";
+ const fileKey="rollup.genlayerchainrpckeyfile";
+ const fileValue=own(map,fileKey)&&typeof env[envName(fileKey)]==="string"?env[envName(fileKey)]:map[fileKey];
+ const file=typeof fileValue==="string"&&fileValue.trim()!=="";
  const key=typeof env[secretEnv]==="string"&&env[secretEnv].trim()!=="";
  add("inline_rpc_secret",inline?"FAIL":"PASS",inline?"RPC key in config; move to supported secret environment or key file":"No nonempty inline RPC key detected");
  config.wsKeyConfigured=key?true:file?undefined:false;

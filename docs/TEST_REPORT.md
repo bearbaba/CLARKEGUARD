@@ -9,3 +9,5 @@ V0.1 operator-provided transcript: 18 passed, zero failed, 167.5641 ms; fixture 
 V0.3 adds 12 configuration regression tests and a separate public RPC observation workflow. Inspect exact commit CI and artifact evidence; network checks can remain UNKNOWN without failing report generation.
 
 V0.3 initial CI: Ubuntu 38/38, Windows 35/38; three test fixture mutations assumed LF while Windows checkout used CRLF. V0.3.1 normalizes fixture line endings and adds explicit CRLF parity coverage. The original failed run is preserved: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273280027 . Check the V0.3.1 run for final results.
+
+V0.4 adds 13 regression cases covering shared browser/Node integrity, mandatory check omission, forged runtime, criticality downgrade, drift provenance, manifest identity, bounded fixed fetch and doctor evidence. Exact results are in CI. No live WebSocket or node duties tests are claimed.
