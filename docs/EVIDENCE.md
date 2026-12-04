@@ -7,3 +7,5 @@
 - Live verification: not yet recorded. No validator uptime, active status, mission eligibility, or paid points claimed.
 
 Official references: https://docs.genlayer.com/validators/setup-guide ; https://docs.genlayer.com/validators/system-requirements ; https://docs.genlayer.com/developers/networks ; https://docs.genlayer.com/validators/changelog ; https://docs.genlayer.com/developers/staking-guide .
+
+V0.1 immutable source: https://github.com/bearbaba/CLARKEGUARD/tree/2f3759ea6eb9d16c92634cef5dd6e96b0eaf757b ; CI https://github.com/bearbaba/CLARKEGUARD/actions/runs/47252509303 . V0.2 adds host observations and HTML artifacts. Operator Windows transcript is self-reported, not independent live-chain evidence.

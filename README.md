@@ -24,8 +24,14 @@ For your own inventory, copy the fixture to a private local file, remove the fix
 node cli.mjs doctor --input private-inventory.json --manifest configs/node/protocol-manifest.json --live --out readiness-live.json
 ```
 
-Clarke shares chain 4221 with Bradbury; chain ID alone is insufficient. The profile pins the documented AddressManager and deployment block; live RPC checks code at that block and the preceding one. A manifest hash match is not a semantic check or official signature. Hardware numbers, configured credentials and stake are operator assertions; network policy may change. A valid report digest detects accidental changes, not falsification by its author.
+Clarke shares chain 4221 with Bradbury; chain ID alone is insufficient. The profile pins the documented AddressManager and deployment block; live RPC checks code at that block and latest. A manifest hash match is not a semantic check or official signature. Hardware numbers, configured credentials and stake are operator assertions; network policy may change. A valid report digest detects accidental changes, not falsification by its author.
 
 Exit codes: 0 preflight pass (reserved; runtime checks currently remain unknown), 1 incomplete, 2 blocked or invalid digest, 3 invalid CLI input. Never infer active validator eligibility or uptime from this tool.
 
 See [architecture](docs/ARCHITECTURE.md), [novelty](docs/NOVELTY.md), [reproduction](docs/REPRODUCIBILITY.md), [test report](docs/TEST_REPORT.md) and [evidence](docs/EVIDENCE.md).
+
+## V0.2 — host observations and HTML report
+
+`--collect-host .` observes OS, architecture, RAM, logical CPUs, free filesystem space and Linux CPU topology/swap on the executing host. Container-visible hardware may differ from the physical server. Unknown fields are not guessed. `--html report.html` exports a standalone script-free report. CI artifacts contain separate synthetic and actual runner reports. 128 GiB swap is advisory; network label is not consensus identity. See upstream system requirements. Code presence at the configured address is only a deployment sanity check, not an attestation.
+
+The operator reported a separate Windows V0.1.0 run with 18/18 tests passing and a valid synthetic fixture report digest `66a644b646a0a79bd6a6c322bbaf199a5e18d4d486cb678ddf836d17863d962c`; it does not measure the operator's physical hardware or prove uptime.

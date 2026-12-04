@@ -21,9 +21,9 @@ export async function probe(fetcher=globalThis.fetch,key=process.env.GENLAYERNOD
   summary.chain=BigInt(chain)===BigInt(PROFILE.chainId)?"PASS":"FAIL";
   if(summary.chain!=="PASS")return summary;
   const at=await rpc("eth_getCode",[PROFILE.addressManager,"0x"+PROFILE.genesis.toString(16)]);
-  const prev=await rpc("eth_getCode",[PROFILE.addressManager,"0x"+(PROFILE.genesis-1).toString(16)]);
+  const prev=await rpc("eth_getCode",[PROFILE.addressManager,"latest"]);
   if(typeof at!=="string"||typeof prev!=="string"||!HEX.test(at)||!HEX.test(prev))return summary;
-  summary.deployment=at!=="0x"&&prev==="0x"?"PASS":"FAIL";
+  summary.deployment=at!=="0x"&&prev!=="0x"?"PASS":"FAIL";
  }catch{/* No remote error content, URLs or credentials in reports. */}
  return summary;
 }

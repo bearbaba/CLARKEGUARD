@@ -1,5 +1,7 @@
 node_modules/
 readiness*.json
+readiness*.html
+private-inventory.json
 .env
 *.key
 *.pem

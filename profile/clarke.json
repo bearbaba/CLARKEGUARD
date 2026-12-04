@@ -1,5 +1,5 @@
 {
-  "id": "clarke-docs-2026-12-04",
+  "id": "clarke-docs-2026-12-04-r2",
   "chainId": 4221,
   "addressManager": "0xA79dA7c238905fD0F10298cD579B0733ad1B1d0E",
   "genesis": 713692,
@@ -18,5 +18,6 @@
     "https://docs.genlayer.com/developers/networks",
     "https://docs.genlayer.com/developers/staking-guide",
     "https://docs.genlayer.com/validators/changelog"
-  ]
+  ],
+  "swapGB": 128
 }

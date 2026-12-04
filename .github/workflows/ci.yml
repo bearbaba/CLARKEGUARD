@@ -18,14 +18,20 @@ jobs:
         shell: bash
         run: |
           code=0
-          node cli.mjs doctor --input fixtures/pending.json --out readiness.json || code=$?
+          node cli.mjs doctor --input fixtures/pending.json --out readiness.json --html readiness.html || code=$?
           test "$code" = "2"
           node cli.mjs verify readiness.json
           code=0
-          node cli.mjs doctor --input fixtures/ready-inventory.json --out readiness-ready.json || code=$?
+          node cli.mjs doctor --input fixtures/ready-inventory.json --out readiness-ready.json --html readiness-ready.html || code=$?
           test "$code" = "1"
           node cli.mjs diff readiness.json readiness-ready.json
+          code=0
+          node cli.mjs doctor --input fixtures/empty-inventory.json --collect-host . --out readiness-ci-host.json --html readiness-ci-host.html || code=$?
+          test "$code" = "1" -o "$code" = "2"
+          node cli.mjs verify readiness-ci-host.json
       - uses: actions/upload-artifact@v4
         with:
-          name: synthetic-readiness-${{ matrix.os }}
-          path: readiness*.json
+          name: readiness-${{ matrix.os }}
+          path: |
+            readiness*.json
+            readiness*.html

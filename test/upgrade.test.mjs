@@ -1,0 +1,13 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {parseProc,collectHost} from "../src/host.mjs";
+import {evaluate,seal,verify,sha256,canonical} from "../src/core.mjs";
+import {renderReport} from "../src/report.mjs";
+test("Linux topology deduplicates SMT siblings and parses swap",()=>{const x=parseProc("SwapTotal: 134217728 kB\n","physical id: 0\ncore id: 0\n\nphysical id: 0\ncore id: 0\n\nphysical id: 1\ncore id: 0");assert.equal(x.swapGB,128);assert.equal(x.physicalCores,2);});
+test("unknown topology stays unknown",()=>assert.equal(parseProc("","processor: 0").physicalCores,undefined));
+test("actual runner collection does not invent storage or disk type",()=>{const h=collectHost(".");assert.ok(h.ramGB>0);assert.ok(h.logicalThreads>0);assert.equal(h.diskType,undefined);assert.equal(h.diskGB,undefined);});
+test("host observation overrides operator hardware claims and tracks origin",()=>{const r=evaluate({host:{ramGB:999}},{hostObservation:{ramGB:8,swapGB:0,os:"win32"}});const ram=r.checks.find(x=>x.id==="ram");assert.equal(ram.status,"FAIL");assert.equal(ram.origin,"local_host_observation");assert.equal(r.checks.find(x=>x.id==="swap").status,"WARN");});
+test("sealed malformed report rejected even with matching digest",()=>{const payload={profile:"x",checks:[],decision:"PREFLIGHT_PASS"};assert.equal(verify({payload,sha256:sha256(canonical(payload))}),false);});
+test("semantic verdict must match checks",()=>{const p=evaluate({});p.decision="PREFLIGHT_PASS";assert.equal(verify(seal(p)),false);});
+test("HTML report escapes embedded markup and shows provenance",()=>{const p=evaluate({});p.checks[0].detail='<script>alert(1)</script>';const html=renderReport(seal(p));assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>/);assert.match(html,/operator_input/);});
+test("HTML report rejects changed digest",()=>{const r=seal(evaluate({}));r.sha256="0".repeat(64);assert.throws(()=>renderReport(r));});
