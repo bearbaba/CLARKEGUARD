@@ -28,3 +28,7 @@ V0.3.1 fixed Windows fixture line endings: https://github.com/bearbaba/CLARKEGUA
 No authenticated WebSocket or actual node runtime check has been executed. Official manifest identity and exact-byte hash are not a full protocol attestation. No user machine measurements or validator mission eligibility implied.
 
 V0.4 production HTTP and headless Chrome smoke: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47274500164 (PASS). V0.4 final Windows/Linux CI: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47274500214 (52/52 on both). V0.5 adds explicit anonymous versus keyed WebSocket upgrade observations; no key supplied in public CI.
+
+## V0.5 public observation
+
+Source `d4cef04a070fdea4a40be1f9bde6619e8d34d67f`; [run 47275283074](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47275283074), 2026-12-04 05:37 UTC: HTTP chain PASS, deployment PASS, official manifest identity PASS; anonymous WebSocket ACCESS_DENIED, keyed handshake UNKNOWN. Report SHA-256 `69b5567bef54ea37610039fe5b3eaf320ddbe3c4046ab8bcd34551cb9eb4907f`. No Conduit API key was used. Browser interaction regression is recorded separately in Actions.

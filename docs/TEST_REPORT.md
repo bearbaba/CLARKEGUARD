@@ -15,3 +15,5 @@ V0.4 adds 13 regression cases covering shared browser/Node integrity, mandatory 
 V0.4 final run 47274165122: 52 passed, 0 failed on each OS; Vercel production build also 52 passed. Live public RPC and official manifest observation run 47274165080: chain, code presence and manifest identity PASS; overall INCOMPLETE. Production smoke has its own run, which must be inspected before claiming browser verification.
 
 V0.5 adds 11 tests for TLS upgrade response validation, denied/redirect/error/timeout behavior, credential redaction, anonymous/keyed separation, runtime guard and remediation ordering. Inspect the exact CI run for executed results.
+
+V0.5 public WebSocket denied anonymous access as documented; authenticated access remains untested. Browser interaction regression is separate from the Node test suite and must be checked independently.
