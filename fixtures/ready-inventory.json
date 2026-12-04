@@ -1,0 +1,31 @@
+{
+  "fixture": true,
+  "config": {
+    "chainId": 4221,
+    "addressManager": "0xA79dA7c238905fD0F10298cD579B0733ad1B1d0E",
+    "genesis": 713692,
+    "network": "clarke",
+    "nodeVersion": "0.6.1",
+    "rpc": "https://rpc.testnet-chain.genlayer.com/",
+    "ws": "wss://rpc.testnet-chain.genlayer.com/",
+    "wsKeyConfigured": true,
+    "inferenceConfigured": true,
+    "owner": "0x1111111111111111111111111111111111111111",
+    "operator": "0x2222222222222222222222222222222222222222",
+    "validatorWallet": "0x3333333333333333333333333333333333333333"
+  },
+  "host": {
+    "os": "linux",
+    "arch": "amd64",
+    "ramGB": 16,
+    "physicalCores": 8,
+    "logicalThreads": 16,
+    "diskGB": 256,
+    "diskType": "nvme",
+    "networkMbps": 1000
+  },
+  "stake": {
+    "observedGEN": "42000",
+    "minimumGEN": "42000"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "clarke-docs-2026-12-04",
+  "chainId": 4221,
+  "addressManager": "0xA79dA7c238905fD0F10298cD579B0733ad1B1d0E",
+  "genesis": 713692,
+  "minNodeVersion": "0.6.1",
+  "rpc": "https://rpc.testnet-chain.genlayer.com/",
+  "ws": "wss://rpc.testnet-chain.genlayer.com/",
+  "ramGB": 16,
+  "physicalCores": 8,
+  "logicalThreads": 16,
+  "diskGB": 128,
+  "networkMbps": 100,
+  "minStakeGEN": "42000",
+  "sources": [
+    "https://docs.genlayer.com/validators/setup-guide",
+    "https://docs.genlayer.com/validators/system-requirements",
+    "https://docs.genlayer.com/developers/networks",
+    "https://docs.genlayer.com/developers/staking-guide",
+    "https://docs.genlayer.com/validators/changelog"
+  ]
+}

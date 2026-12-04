@@ -1,0 +1,14 @@
+{
+  "name": "clarkeguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "doctor": "node cli.mjs",
+    "demo": "node cli.mjs doctor --input fixtures/pending.json --out readiness.json"
+  }
+}

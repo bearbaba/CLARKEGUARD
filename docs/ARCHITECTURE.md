@@ -1,0 +1,7 @@
+# Architecture
+
+Inventory JSON (operator-provided effective configuration and host facts) → fixed Clarke reference profile → deterministic tri-state rules (PASS/FAIL/UNKNOWN, with nonblocking WARN) → integrity-sealed report → drift comparison. Optional local manifest bytes and fixed-endpoint RPC probes provide additional observations.
+
+Trust boundaries: do not load dotenv, wallet files, arbitrary YAML, node passwords or private keys. No free-form input text is copied into reports. The live probe only uses eth_chainId and two eth_getCode calls, rejects redirects, caps response size, validates RPC response IDs and has per-request timeouts. No server or browser exposure. The optional header is passed only to the fixed official RPC origin. The manifest is compared against an independent operator pin, not interpreted as a signed deployment attestation.
+
+Limitations: no automatic inventory collection, YAML overrides, WebSocket authentication, real-time stake reads, node operations/uptime or inference checks yet. The official node doctor remains authoritative for actual runtime diagnosis. Missing or unverified facts remain UNKNOWN; critical failures block readiness.
