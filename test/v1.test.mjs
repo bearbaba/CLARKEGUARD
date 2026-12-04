@@ -1,0 +1,17 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {webcrypto} from "node:crypto";
+import {evaluate,seal,verify,PROFILE} from "../src/core.mjs";
+import {evaluateInventory} from "../src/evaluator.mjs";
+import {makeInventory} from "../src/inventory.mjs";
+import {sealBrowser,verifyBrowser} from "../src/portable.mjs";
+import {probe} from "../src/rpc.mjs";
+test("shared evaluation and digest parity",async()=>{const i=makeInventory({ramGB:"8",observedGEN:"1",minimumGEN:"42000"},PROFILE);const p={schema:5,mode:"BROWSER_OPERATOR_DECLARATION",...evaluateInventory(i,PROFILE)};assert.deepEqual(evaluate(i),evaluateInventory(i,PROFILE));const r=await sealBrowser(p,webcrypto);assert.deepEqual(r,seal(p));assert.equal(await verifyBrowser(r,webcrypto),true);});
+test("blank inventory does not fill defaults",()=>{const i=makeInventory({},PROFILE);assert.deepEqual(i,{config:{},host:{},stake:{}});assert.equal(evaluate(i).decision,"INCOMPLETE");});
+test("declared identity is not live evidence",()=>{const r=evaluate(makeInventory({identity:"confirmed"},PROFILE));assert.equal(r.checks.find(c=>c.id==="chain").origin,"operator_input");assert.equal(r.checks.find(c=>c.id==="rpc_chain").status,"UNKNOWN");assert.equal(r.checks.find(c=>c.id==="rpc_chain").origin,"not_tested");});
+test("malformed inventory rejected",()=>{for(const x of [{ramGB:"-1"},{ramGB:"Infinity"},{physicalCores:"2.5"},{observedGEN:"1e4"},{minimumGEN:"0.0000000000000000001"},{identity:"other"}])assert.throws(()=>makeInventory(x,PROFILE));});
+test("exact stake decimal boundary",()=>{const i=makeInventory({observedGEN:"41999.999999999999999999",minimumGEN:"42000"},PROFILE);assert.equal(evaluate(i).checks.find(c=>c.id==="self_stake").status,"FAIL");});
+test("unused credentials omitted",()=>{const i=makeInventory({apiKey:"SECRET",password:"SECRET",wsKeyConfigured:"yes"},PROFILE);assert.doesNotMatch(JSON.stringify(i),/SECRET/);assert.equal(i.config.wsKeyConfigured,true);});
+test("malformed manifest pin remains unknown",()=>{const r=evaluate({config:{trustedManifestSha256:{toLowerCase:123}}},{manifestBytes:Buffer.from("{}")});assert.equal(r.checks.find(c=>c.id==="manifest_pin").status,"UNKNOWN");assert.equal(verify(seal(r)),true);});
+test("public RPC default does not use process credential",async()=>{const name="GENLAYERNODE_ROLLUP_GENLAYERCHAINRPCKEY",prev=process.env[name];process.env[name]="SECRET";try{const r=await probe(async(u,o)=>{assert.equal(o.headers["X-AccessKey"],undefined);return new Response(JSON.stringify({jsonrpc:"2.0",id:1,result:"0x1"}));});assert.equal(r.chain,"FAIL");}finally{if(prev===undefined)delete process.env[name];else process.env[name]=prev;}});
+test("invalid RPC key rejected before network",async()=>{let called=false;const r=await probe(async()=>{called=true;throw Error("not called");},"bad\r\n");assert.equal(called,false);assert.equal(r.chain,"UNKNOWN");});

@@ -1,7 +1,8 @@
 import {PROFILE} from "./core.mjs";
 const HEX=/^0x(?:[0-9a-fA-F]{2})*$/;
-export async function probe(fetcher=globalThis.fetch,key=process.env.GENLAYERNODE_ROLLUP_GENLAYERCHAINRPCKEY){
+export async function probe(fetcher=globalThis.fetch,key=""){
  const summary={chain:"UNKNOWN",deployment:"UNKNOWN"};
+ if(typeof key!=="string"||key.length>4096||/[\r\n\x00]/.test(key)||key.trim()!==key)return summary;
  let id=0;
  async function rpc(method,params){
   const requestId=++id;

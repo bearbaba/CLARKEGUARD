@@ -39,3 +39,9 @@ export function diffChecks(a,b){
  return before?.status===after?.status&&before?.origin===after?.origin&&before?.critical===after?.critical&&before?.detail===after?.detail?[]:[{id,before:before?.status??null,after:after?.status??null,originBefore:before?.origin??null,originAfter:after?.origin??null}];
  });
 }
+
+export async function sealBrowser(payload,cryptoImpl=globalThis.crypto){
+ const bytes=new TextEncoder().encode(canonical(payload));
+ const digest=await cryptoImpl.subtle.digest("SHA-256",bytes);
+ return {payload,sha256:Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("")};
+}
