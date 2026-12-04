@@ -18,11 +18,11 @@ export function versionAtLeast(v,min){
  for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i];}return true;
 }
 function exactURL(x,expected){return typeof x==="string"&&(x===expected||x===expected.slice(0,-1));}
-export function evaluate(input,{manifestBytes=null,live=null,hostObservation=null}={}){
+export function evaluate(input,{manifestBytes=null,live=null,hostObservation=null,configInspection=null}={}){
  if(!obj(input))throw Error("Expected an inventory object");
- const c=obj(input.config)?input.config:{},host=hostObservation||(obj(input.host)?input.host:{}),s=obj(input.stake)?input.stake:{};
- const checks=[];
- const add=(id,status,detail,origin="operator_input",critical=true)=>checks.push({id,status,detail,origin,critical});
+ const c=configInspection?configInspection.config:(obj(input.config)?input.config:{}),host=hostObservation||(obj(input.host)?input.host:{}),s=obj(input.stake)?input.stake:{};
+ const checks=configInspection?[...configInspection.findings]:[];
+ const add=(id,status,detail,origin="operator_input",critical=true)=>checks.push({id,status,detail,origin:configInspection&&origin==="operator_input"&&["chain","deployment","genesis","network_label","rpc_url","ws_url","ws_key"].includes(id)?"config_file_and_environment":origin,critical});
  const eq=(id,value,expected,desc,origin="operator_input")=>add(id,value===undefined||value===null?"UNKNOWN":value===expected?"PASS":"FAIL",desc,origin);
  const origin=hostObservation?"local_host_observation":"operator_input";
  const min=(id,v,n,unit,critical=true)=>add(id,typeof v!=="number"||!Number.isFinite(v)||v<0?"UNKNOWN":v>=n?"PASS":critical?"FAIL":"WARN","Recommended "+n+" "+unit,origin,critical);

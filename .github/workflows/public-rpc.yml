@@ -1,0 +1,23 @@
+name: Public RPC observation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/rpc.mjs','src/core.mjs','profile/clarke.json','scripts/public-rpc.mjs','.github/workflows/public-rpc.yml']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/public-rpc.mjs
+      - run: node cli.mjs verify readiness-public-rpc.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-rpc-observation
+          path: readiness-public-rpc.*

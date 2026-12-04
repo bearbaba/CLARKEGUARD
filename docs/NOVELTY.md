@@ -7,3 +7,5 @@ The upstream node already has doctor diagnostics and setup tooling. CLARKEGUARD 
 Proposed mission: Tooling for running a Validator. Eligibility before first uptime point is pending team clarification (Issue #97 reported by operator). No credit or submission approval claimed.
 
 V0.2 adds independently labeled local host observations and portable HTML reports for operator handoffs, with synthetic and real CI-runner evidence separated. This extends the readiness workflow without claiming node runtime verification.
+
+V0.3 adds effective configuration checks for the documented override semantics, missing-key overrides and unsafe inline RPC credential placement. Public read-only observations have a separate workflow and report mode.

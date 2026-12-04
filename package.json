@@ -1,6 +1,6 @@
 {
   "name": "clarkeguard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,7 @@
   "scripts": {
     "test": "node --test",
     "doctor": "node cli.mjs",
-    "demo": "node cli.mjs doctor --input fixtures/pending.json --out readiness.json"
+    "demo": "node cli.mjs doctor --input fixtures/pending.json --out readiness.json",
+    "probe:public": "node scripts/public-rpc.mjs"
   }
 }

@@ -7,3 +7,5 @@ Trust boundaries: do not load dotenv, wallet files, arbitrary YAML, node passwor
 Limitations: no complete automatic configuration collection, YAML overrides, WebSocket authentication, real-time stake reads, node operations/uptime or inference checks yet. The official node doctor remains authoritative for actual runtime diagnosis. Missing or unverified facts remain UNKNOWN; critical failures block readiness.
 
 V0.2 adds bounded-purpose local host observations, provenance separation, report shape/verdict validation and an escaped static HTML report. Unobserved hardware/software remains UNKNOWN. No subprocesses, remote execution or credentials collected. Swap is advisory; network label is not deployment identity. Code presence checks reference block and latest, not a guessed creation boundary.
+
+V0.3 adds a fail-closed two-level YAML subset reader and environment override audit. It is not a full YAML interpreter and must not be used to certify complete config files. A separate public RPC job records real endpoint observations, including UNKNOWN on transport failure, with no API key. No official doctor output is parsed or fabricated.

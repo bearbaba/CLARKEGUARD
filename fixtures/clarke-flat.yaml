@@ -1,0 +1,12 @@
+# Restricted flat mapping export; synthetic sample, not an installed node.
+rollup:
+  genlayerchainrpcurl: "https://rpc.testnet-chain.genlayer.com/"
+  genlayerchainwebsocketurl: "wss://rpc.testnet-chain.genlayer.com/"
+consensus:
+  consensusaddress: "0xA79dA7c238905fD0F10298cD579B0733ad1B1d0E"
+  chainid: "4221"
+  genesis: 713692
+  manifestpath: "configs/node/protocol-manifest.json"
+node:
+  network: "clarke"
+  mode: "validator"

@@ -5,3 +5,5 @@ The regression suite covers pending/complete inventory, shared-chain mismatch, g
 Execution evidence is the GitHub Actions run for the exact commit, not this document. The suite uses mock RPC responses; it does not prove live network operation. Real Clarke RPC, authenticated WebSocket, node duties and inference are not established by offline tests. See the Actions artifacts for synthetic report output.
 
 V0.1 operator-provided transcript: 18 passed, zero failed, 167.5641 ms; fixture BLOCKED and digest verification true. V0.2 adds eight regression cases and separate actual CI host collection. Consult the exact V0.2 run for results.
+
+V0.3 adds 12 configuration regression tests and a separate public RPC observation workflow. Inspect exact commit CI and artifact evidence; network checks can remain UNKNOWN without failing report generation.
