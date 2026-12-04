@@ -1,4 +1,5 @@
 import {verifyBrowser,diffChecks} from "./portable.mjs";
+import {actionPlan} from "./remediation.mjs";
 const $=id=>document.getElementById(id);
 let current=null,other=null,serial=0,comparisonSerial=0;
 const cell=(row,value,cls)=>{const c=document.createElement("td");c.textContent=value??"—";if(cls)c.className=cls;row.append(c);};
@@ -7,11 +8,14 @@ function render(){
  const p=current.payload;$("verdict").textContent=p.decision;$("mode").textContent=(p.mode||"UNSPECIFIED")+" · "+p.profile;
  for(const s of ["PASS","FAIL","UNKNOWN","WARN"])$(s.toLowerCase()).textContent=p.checks.filter(c=>c.status===s).length;
  $("digest").textContent=current.sha256;
+ $("actions-list").replaceChildren();
+ for(const a of actionPlan(p.checks)){const li=document.createElement("li");li.textContent=a.status+" · "+a.id+" — "+a.action;$("actions-list").append(li);}
+ if(!$("actions-list").children.length)$("actions-list").textContent="No unresolved checks in this report.";
  for(const c of p.checks.filter(c=>$("filter").value==="ALL"||c.status===$("filter").value)){
   const tr=document.createElement("tr");cell(tr,c.id);cell(tr,c.status,"status "+c.status);cell(tr,c.origin);cell(tr,c.detail);$("rows").append(tr);
  }
 }
-function reset(){current=null;other=null;$("rows").replaceChildren();for(const id of ["verdict","pass","fail","unknown","warn","digest"])$(id).textContent="—";$("mode").textContent="No report selected";$("changes").textContent="No comparison loaded.";}
+function reset(){$("actions-list").replaceChildren();current=null;other=null;$("rows").replaceChildren();for(const id of ["verdict","pass","fail","unknown","warn","digest"])$(id).textContent="—";$("mode").textContent="No report selected";$("changes").textContent="No comparison loaded.";}
 async function load(get){
  const n=++serial;++comparisonSerial;reset();$("message").textContent="Verifying report…";
  try{const r=await get();if(!await verifyBrowser(r))throw Error("Invalid report or unsupported structure");if(n!==serial)return;current=r;render();$("message").textContent="Digest and report structure verified. Source claims are not independently attested.";}

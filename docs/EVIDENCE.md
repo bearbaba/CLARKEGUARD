@@ -26,3 +26,5 @@ V0.3.1 fixed Windows fixture line endings: https://github.com/bearbaba/CLARKEGUA
 - Vercel production deployment `dpl_8yALe7W7T8SwiiBLvNmzZpvNSx7c`, READY; source SHA matches release above. Public alias https://clarkeguard.vercel.app/ . Build log 52/52 pass. Production smoke workflow: https://github.com/bearbaba/CLARKEGUARD/actions/workflows/web-smoke.yml . Inspect run result separately.
 
 No authenticated WebSocket or actual node runtime check has been executed. Official manifest identity and exact-byte hash are not a full protocol attestation. No user machine measurements or validator mission eligibility implied.
+
+V0.4 production HTTP and headless Chrome smoke: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47274500164 (PASS). V0.4 final Windows/Linux CI: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47274500214 (52/52 on both). V0.5 adds explicit anonymous versus keyed WebSocket upgrade observations; no key supplied in public CI.

@@ -13,3 +13,5 @@ V0.3 initial CI: Ubuntu 38/38, Windows 35/38; three test fixture mutations assum
 V0.4 adds 13 regression cases covering shared browser/Node integrity, mandatory check omission, forged runtime, criticality downgrade, drift provenance, manifest identity, bounded fixed fetch and doctor evidence. Exact results are in CI. No live WebSocket or node duties tests are claimed.
 
 V0.4 final run 47274165122: 52 passed, 0 failed on each OS; Vercel production build also 52 passed. Live public RPC and official manifest observation run 47274165080: chain, code presence and manifest identity PASS; overall INCOMPLETE. Production smoke has its own run, which must be inspected before claiming browser verification.
+
+V0.5 adds 11 tests for TLS upgrade response validation, denied/redirect/error/timeout behavior, credential redaction, anonymous/keyed separation, runtime guard and remediation ordering. Inspect the exact CI run for executed results.

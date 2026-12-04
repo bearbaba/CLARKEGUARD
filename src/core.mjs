@@ -13,7 +13,7 @@ export function versionAtLeast(v,min){
  for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i];}return true;
 }
 function exactURL(x,expected){return typeof x==="string"&&(x===expected||x===expected.slice(0,-1));}
-export function evaluate(input,{manifestBytes=null,live=null,hostObservation=null,configInspection=null,officialManifest=null,doctorEvidence=null}={}){
+export function evaluate(input,{manifestBytes=null,live=null,hostObservation=null,configInspection=null,officialManifest=null,doctorEvidence=null,wsObservation=null}={}){
  if(!obj(input))throw Error("Expected an inventory object");
  const c=configInspection?configInspection.config:(obj(input.config)?input.config:{}),host=hostObservation||(obj(input.host)?input.host:{}),s=obj(input.stake)?input.stake:{};
  const checks=configInspection?[...configInspection.findings]:[];
@@ -63,9 +63,10 @@ export function evaluate(input,{manifestBytes=null,live=null,hostObservation=nul
  if(quantity(s.minimumGEN)&&wei(s.minimumGEN)!==wei(PROFILE.minStakeGEN))add("stake_policy_drift","WARN","Reported threshold differs from documented reference; verify epoch","operator_input",false);
  add("rpc_chain",live?.chain==="PASS"?"PASS":live?.chain==="FAIL"?"FAIL":"UNKNOWN","Read-only eth_chainId check","live_rpc");
  add("rpc_deployment",live?.deployment==="PASS"?"PASS":live?.deployment==="FAIL"?"FAIL":"UNKNOWN","Code at documented Clarke AddressManager at reference block and latest; RPC response is not a trust proof","live_rpc");
- add("ws_handshake","UNKNOWN","Not probed by this release; run official node doctor","not_tested");
+ add("ws_handshake",wsObservation?.mode==="KEY_SUPPLIED"?wsObservation.status:"UNKNOWN","Authenticated upgrade only; subscription and node duties require separate verification",wsObservation?.mode==="KEY_SUPPLIED"?"live_ws_handshake":"not_tested");
+ if(wsObservation?.mode==="ANONYMOUS")add("ws_public_access",wsObservation.status==="PASS"?"PASS":wsObservation.reason==="ACCESS_DENIED"?"WARN":"UNKNOWN","Anonymous upgrade observation; does not establish authenticated access","public_ws_handshake",false);
  add("runtime_duties","UNKNOWN","Node sync, inference, validator priming, eligibility and uptime are not verified","not_tested");
- return {profile:PROFILE.id,manifestDigest,...(officialManifest?{officialManifest}:{}),...(doctorEvidence?{doctorEvidence}:{}),checks,decision:decisionFor(checks)};
+ return {profile:PROFILE.id,manifestDigest,...(officialManifest?{officialManifest}:{}),...(doctorEvidence?{doctorEvidence}:{}),...(wsObservation?{wsObservation}:{}),checks,decision:decisionFor(checks)};
 }
 export function seal(payload){return {payload,sha256:sha256(canonical(payload))};}
 export function verify(report){try{return reportShape(report)&&sha256(canonical(report.payload))===report.sha256;}catch{return false;}}
