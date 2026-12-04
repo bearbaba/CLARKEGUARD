@@ -1,0 +1,27 @@
+name: Production smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/smoke-web.mjs','.github/workflows/web-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify production HTTP assets
+        run: node scripts/smoke-web.mjs
+      - name: Render default synthetic scenario in headless Chrome
+        run: |
+          google-chrome --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=15000 --dump-dom https://clarkeguard.vercel.app/ > rendered.html
+          node scripts/smoke-web.mjs rendered.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-rendered-html
+          path: rendered.html

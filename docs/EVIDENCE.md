@@ -17,3 +17,12 @@ V0.2 immutable source: https://github.com/bearbaba/CLARKEGUARD/tree/32c472d2919d
 Source commit `2f8f59bffec2e87c0fc05b2c05d87a21174bc032`. [Run 47273279993](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273279993), completed 05:21 UTC. Job log recorded chain PASS, deployment PASS, overall INCOMPLETE, report SHA-256 `33f90ea5a4c669acb33cb0fc0e10f70b941d64150aa18ce4c3c074531e284037`. Public artifact ID 15811288820. This verifies the public endpoint's chain ID and code presence checks only, not validator uptime or authenticated WebSocket.
 
 V0.3.1 fixed Windows fixture line endings: https://github.com/bearbaba/CLARKEGUARD/tree/225a609bcf04152b1ee83d25ea573fcd2ac9dc52 ; final 39/39 on both platforms: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273413856 . V0.4 adds official manifest observation and browser evidence review. Only the exact run's individual statuses establish results.
+
+## V0.4 release observations — 2026-12-04
+
+- Exact source: https://github.com/bearbaba/CLARKEGUARD/tree/2906a1c1bc08896a11eda00a5aee10c8670437cb
+- Offline verification: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47274165122 — 52/52 on Windows and Linux, zero failures, static build successful.
+- Public RPC and manifest: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47274165080 — 05:29 UTC, chain PASS, deployment PASS, official manifest identity PASS, overall INCOMPLETE. Observed manifest SHA-256 `9cf4a4b4e1914e65bbc872e534f7188a3e15c72813a33c1309c451d516da5fe5`; report SHA-256 `bfe6d04b6a18b433df373e301c7aa8e4428b315a368e15ef817a665daf79a76b`.
+- Vercel production deployment `dpl_8yALe7W7T8SwiiBLvNmzZpvNSx7c`, READY; source SHA matches release above. Public alias https://clarkeguard.vercel.app/ . Build log 52/52 pass. Production smoke workflow: https://github.com/bearbaba/CLARKEGUARD/actions/workflows/web-smoke.yml . Inspect run result separately.
+
+No authenticated WebSocket or actual node runtime check has been executed. Official manifest identity and exact-byte hash are not a full protocol attestation. No user machine measurements or validator mission eligibility implied.

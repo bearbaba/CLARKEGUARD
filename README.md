@@ -4,6 +4,10 @@
 
 An independent, dependency-free Node.js CLI that catches incorrect deployment identity, missing prerequisites and unverified assumptions before an operator attempts to run a validator. It complements the official `genlayernode doctor`, not replaces it. No transactions, keys, deployments, restarts or paid inference calls.
 
+## Public evidence workspace
+
+**[clarkeguard.vercel.app](https://clarkeguard.vercel.app/)** — production web workspace. Default scenario is synthetic. The live public RPC and official manifest observation is a separate [CI report](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47274165080). The deployed source is [commit 2906a1c](https://github.com/bearbaba/CLARKEGUARD/tree/2906a1c1bc08896a11eda00a5aee10c8670437cb).
+
 ## Quick start (Node.js 22+)
 
 ```bash

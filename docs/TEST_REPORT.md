@@ -11,3 +11,5 @@ V0.3 adds 12 configuration regression tests and a separate public RPC observatio
 V0.3 initial CI: Ubuntu 38/38, Windows 35/38; three test fixture mutations assumed LF while Windows checkout used CRLF. V0.3.1 normalizes fixture line endings and adds explicit CRLF parity coverage. The original failed run is preserved: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273280027 . Check the V0.3.1 run for final results.
 
 V0.4 adds 13 regression cases covering shared browser/Node integrity, mandatory check omission, forged runtime, criticality downgrade, drift provenance, manifest identity, bounded fixed fetch and doctor evidence. Exact results are in CI. No live WebSocket or node duties tests are claimed.
+
+V0.4 final run 47274165122: 52 passed, 0 failed on each OS; Vercel production build also 52 passed. Live public RPC and official manifest observation run 47274165080: chain, code presence and manifest identity PASS; overall INCOMPLETE. Production smoke has its own run, which must be inspected before claiming browser verification.
