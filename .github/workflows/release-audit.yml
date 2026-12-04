@@ -1,0 +1,34 @@
+name: V1 release audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-audit.yml','scripts/release-audit.mjs']
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node scripts/release-audit.mjs
+      - run: node scripts/browser-e2e.mjs --production
+  network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run probe:public
+      - run: node cli.mjs verify readiness-public-rpc.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v1-public-network-observation
+          path: readiness-public-rpc.*

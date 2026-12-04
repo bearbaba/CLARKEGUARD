@@ -58,4 +58,6 @@ Browser interaction regression uses the built static workspace on localhost and 
 
 ## V1.0 — stable preflight scope
 
+[Exact V1.0 deployed source](https://github.com/bearbaba/CLARKEGUARD/tree/47fd6d869be49045b2489ca7cf80c1391c918d20) · [Windows/Linux CI](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47285614247) · [Browser interaction CI](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47285614410). The previous V0.4 link documents historical release evidence.
+
 Generate a private guided inventory report in the browser without Node.js or a wallet. Inputs are declarations, not automatic host measurements; blank fields remain UNKNOWN. Browser and CLI share one evaluator. Download a digest-sealed JSON report and compare it with another. Network probes are anonymous by default; opt into your own API key using `--use-rpc-key` only on a trusted local machine. See [release handoff](docs/RELEASE.md) for scope and limitations.

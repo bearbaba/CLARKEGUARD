@@ -19,3 +19,5 @@ V0.5 adds 11 tests for TLS upgrade response validation, denied/redirect/error/ti
 V0.5 public WebSocket denied anonymous access as documented; authenticated access remains untested. Browser interaction regression is separate from the Node test suite and must be checked independently.
 
 V1.0 adds nine regression cases for shared evaluation, browser/Node seal parity, unknown defaults, typed inputs, secret omission, malformed manifest pin and credential opt-in. Browser regression includes guided inventory and JSON export. Production E2E separately labeled.
+
+V1.0 source 47fd6d869be49045b2489ca7cf80c1391c918d20: 72 tests passed on each OS and local browser interaction suite PASS. Release audit separately compares all production asset bytes against local build and exercises live HTTPS UI; consult its logs.

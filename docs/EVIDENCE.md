@@ -34,3 +34,13 @@ V0.4 production HTTP and headless Chrome smoke: https://github.com/bearbaba/CLAR
 Source `d4cef04a070fdea4a40be1f9bde6619e8d34d67f`; [run 47275283074](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47275283074), 2026-12-04 05:37 UTC: HTTP chain PASS, deployment PASS, official manifest identity PASS; anonymous WebSocket ACCESS_DENIED, keyed handshake UNKNOWN. Report SHA-256 `69b5567bef54ea37610039fe5b3eaf320ddbe3c4046ab8bcd34551cb9eb4907f`. No Conduit API key was used. Browser interaction regression is recorded separately in Actions.
 
 V0.5 final CI: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47275440880 (63/63 on both), browser interaction PASS https://github.com/bearbaba/CLARKEGUARD/actions/runs/47275440841 ; production deployment `dpl_67V1RdJgRi8aKMWPvwukR4CY1kSJ` READY at SHA `75b15b27de43f7e90231477d7bb92794f5380446`. V1.0 adds guided local inventory and credential opt-in; inspect exact CI and deployment results.
+
+## V1.0 release, 2026-12-04
+
+- [Deployed immutable source](https://github.com/bearbaba/CLARKEGUARD/tree/47fd6d869be49045b2489ca7cf80c1391c918d20)
+- [Windows/Linux regression](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47285614247): 72/72 on each OS, zero failures.
+- [Browser interaction regression](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47285614410): PASS, including guided inventory and export contents.
+- Vercel production deployment `dpl_FjAR3jHSsjJHkpMUdhdKxT8grbLc` READY, pinned to the above source, public alias https://clarkeguard.vercel.app/.
+- [Release audit](https://github.com/bearbaba/CLARKEGUARD/actions/workflows/release-audit.yml): separate production asset parity, browser interaction and public network report; verify actual individual results.
+
+V1.0 is stable within the explicitly declared read-only preflight scope. It does not establish eligibility for validator rewards.
