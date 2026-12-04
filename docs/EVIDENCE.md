@@ -11,3 +11,7 @@ Official references: https://docs.genlayer.com/validators/setup-guide ; https://
 V0.1 immutable source: https://github.com/bearbaba/CLARKEGUARD/tree/2f3759ea6eb9d16c92634cef5dd6e96b0eaf757b ; CI https://github.com/bearbaba/CLARKEGUARD/actions/runs/47252509303 . V0.2 adds host observations and HTML artifacts. Operator Windows transcript is self-reported, not independent live-chain evidence.
 
 V0.2 immutable source: https://github.com/bearbaba/CLARKEGUARD/tree/32c472d2919d9b7481750d4641686e6d09255f48 ; CI https://github.com/bearbaba/CLARKEGUARD/actions/runs/47253208817 . V0.3 public RPC workflow: https://github.com/bearbaba/CLARKEGUARD/actions/workflows/public-rpc.yml . Actual network result is in the report, not inferred from CI success.
+
+## Public RPC observation (2026-12-04 UTC)
+
+Source commit `2f8f59bffec2e87c0fc05b2c05d87a21174bc032`. [Run 47273279993](https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273279993), completed 05:21 UTC. Job log recorded chain PASS, deployment PASS, overall INCOMPLETE, report SHA-256 `33f90ea5a4c669acb33cb0fc0e10f70b941d64150aa18ce4c3c074531e284037`. Public artifact ID 15811288820. This verifies the public endpoint's chain ID and code presence checks only, not validator uptime or authenticated WebSocket.

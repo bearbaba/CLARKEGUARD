@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {parseSubset,inspectConfig} from "../src/config.mjs";
 import {evaluate,seal,verify,PROFILE} from "../src/core.mjs";
-const sample=readFileSync(new URL("../fixtures/clarke-flat.yaml",import.meta.url),"utf8");
+const sample=readFileSync(new URL("../fixtures/clarke-flat.yaml",import.meta.url),"utf8").replace(/\r\n/g,"\n");
 const check=(r,id)=>r.checks.find(x=>x.id===id);
 test("documented flat config maps identity",()=>{const r=inspectConfig(sample);assert.equal(r.config.chainId,4221);assert.equal(r.config.addressManager,PROFILE.addressManager);assert.equal(r.config.genesis,713692);});
 test("override existing consensus address detects wrong deployment",()=>{const i=inspectConfig(sample,{GENLAYERNODE_CONSENSUS_CONSENSUSADDRESS:"0x"+"4".repeat(40)});const r=evaluate({},{configInspection:i});assert.equal(check(r,"deployment").status,"FAIL");assert.equal(check(r,"deployment").origin,"config_file_and_environment");});
@@ -17,3 +17,5 @@ test("aliases, nested maps, document markers and flow rejected",()=>{for(const b
 test("quoted placeholder and inline comments supported",()=>{const i=inspectConfig(sample.replace('network: "clarke"','network: "" # explicit placeholder'));assert.equal(i.config.network,"");});
 test("fixture config never implies runtime",()=>{const r=evaluate({},{configInspection:inspectConfig(sample)});assert.equal(check(r,"runtime_duties").status,"UNKNOWN");assert.equal(verify(seal(r)),true);});
 test("credentials in overridden URL blocked without disclosure",()=>{const i=inspectConfig(sample,{GENLAYERNODE_ROLLUP_GENLAYERCHAINRPCURL:"https://user:SECRET@example.com"});const r=evaluate({},{configInspection:i});assert.equal(check(r,"rpc_url").status,"FAIL");assert.doesNotMatch(JSON.stringify(r),/SECRET/);});
+
+test("CRLF and LF config produce identical inspection",()=>{assert.deepEqual(inspectConfig(sample.replace(/\n/g,"\r\n")),inspectConfig(sample));});

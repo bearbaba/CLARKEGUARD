@@ -7,3 +7,5 @@ Execution evidence is the GitHub Actions run for the exact commit, not this docu
 V0.1 operator-provided transcript: 18 passed, zero failed, 167.5641 ms; fixture BLOCKED and digest verification true. V0.2 adds eight regression cases and separate actual CI host collection. Consult the exact V0.2 run for results.
 
 V0.3 adds 12 configuration regression tests and a separate public RPC observation workflow. Inspect exact commit CI and artifact evidence; network checks can remain UNKNOWN without failing report generation.
+
+V0.3 initial CI: Ubuntu 38/38, Windows 35/38; three test fixture mutations assumed LF while Windows checkout used CRLF. V0.3.1 normalizes fixture line endings and adds explicit CRLF parity coverage. The original failed run is preserved: https://github.com/bearbaba/CLARKEGUARD/actions/runs/47273280027 . Check the V0.3.1 run for final results.
